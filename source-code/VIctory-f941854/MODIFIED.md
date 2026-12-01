@@ -1,0 +1,195 @@
+# What was changed
+
+This is VIctory (https://github.com/Marvisak/VIctory, GPL-3.0) as forked in
+https://github.com/avatarmanz/VIctory-7900XTX and downloaded on 2026-11-26, with the
+changes below, made between 2026-11-26 and 2026-12-01 for running on a ROG Xbox Ally X
+(GNU GPL v3, section 5a). Each line is one change: its date and what it does. The
+phone-caller fix of 2026-12-01 (VICTORY_DSP_PASS) was carried over from
+https://github.com/lobomfz/VIctory-xmem (commit b69806a3).
+
+Left out of this source: a notes folder of test notes and scripts (no code of VIctory).
+No game files are in it (see docs/asset-policy.md; `cargo xtask policy` passes on it).
+
+- 2026-12-01 VICTORY_DSP_PASS=1: short convolutions pass their input through, so phone callers are heard
+- 2026-12-01 VICTORY_MESH_ONE_D=1: mesh records with 0 in y or z run their x groups, as on the console
+- 2026-12-01 VICTORY_INTERFACE_WHOLE=1: textures drawn onto the interface plane made whole past the size cap
+- 2026-11-30 VICTORY_TEXBACK_PLAIN=1: copy back only textures in memory the CPU is to read
+- 2026-11-30 Count what the lists the sending thread stands for are at (diagnostics)
+- 2026-11-30 VICTORY_STALE_TEXTURES=own: small textures side by side stay
+- 2026-11-30 Count the texture copy-backs by texture and by how the title's CPU reaches them
+- 2026-11-30 A stale slot says which view made it so, on the ~slot line and in the log
+- 2026-11-30 The ~slot line says how its slot last came into the texture queue, left it, and was made null
+- 2026-11-30 VICTORY_INPLACE_KEEP_IDLE_S=<seconds>: how long a kept part nobody holds stays (5 unless given)
+- 2026-11-30 A measurement, ignored unless asked for: what heaps opened on one block of memory cost
+- 2026-11-30 XMemFreeDefault frees a 32-bit reservation the way of the title's own VirtualFree
+- 2026-11-30 The pgo feature writes the profile's counts every few minutes, for a profile-guided build
+- 2026-11-30 notes/tools: x322 read (the lock switches, the tiny buffers, the skin's slot lines)
+- 2026-11-30 VICTORY_INPLACE_KEEP=1: a part of title memory opened as a heap is kept for the next ask in its pages
+- 2026-11-30 The ~slot line says whether its slot was a table's and how long its memory has been away
+- 2026-11-30 The A/B phase's line counts its long frames (150 ms or more) and names the longest; tools to read them and the slot lines
+- 2026-11-30 A window's copy is made outside the table's lock (VICTORY_WINDOW_OUTSIDE=1; off by default, A/B-able)
+- 2026-11-30 VICTORY_BUFFER_POOL is A/B-able by that name
+- 2026-11-30 A title buffer's copy is made outside the table's lock (VICTORY_LOOKUP_OUTSIDE=1; off by default, A/B-able)
+- 2026-11-30 Read-back buffers may be placed in blocks of their own kind (VICTORY_READBACK_POOL=1)
+- 2026-11-30 The narrowing line's mean times one table entry in 32, not every one
+- 2026-11-30 A missing texture of a whole-number format reads zeros of its kind, not the colour stand-in
+- 2026-11-30 A list asks at once for the room its last recording needed (VICTORY_LIST_ROOM=1; off by default, A/B-able)
+- 2026-11-30 The neutral stand-ins counted by the view's format on the memory line
+- 2026-11-30 A texture still empty after about 9,000 frames is left alone (EMPTY_LOOKS_LIMIT)
+- 2026-11-30 Two places x320's profile named keep their room: list::detach() (the sending thread) and the narrowed readiness's deps (the translators)
+- 2026-11-30 The texture pass may leave out memory pressure's 64 MiB ceiling (VICTORY_PREFETCH_FREE=1)
+- 2026-11-30 Textures a submission refreshes are asked about in its one asking (VICTORY_ASK_TEXTURES=1)
+- 2026-11-30 The stand-in of a missing sRGB texture is a middle gray in sRGB (VICTORY_NEUTRAL_SRGB=1)
+- 2026-11-30 mimalloc under our allocator for new blocks (VICTORY_HEAP=mimalloc, with the `mimalloc` feature; off by default; A/B-able)
+- 2026-11-30 The allocator's calls counted per frame; notes, tools and a benchmark for the heap (what it costs, what could take its place)
+- 2026-11-30 A texture uploaded while its memory was all zeros is looked at until the title fills it (VICTORY_EMPTY_WATCH=1)
+- 2026-11-30 The asking ahead of a flush looks for a standing asking first (VICTORY_ASK_STANDS=1); notes: x318, where the refreshes' time is
+- 2026-11-30 A small flush of refreshes done on the submitting thread alone (VICTORY_REFRESH_INLINE=<n>, off by default)
+- 2026-11-30 The title's clock watched against real time (VICTORY_CLOCK_WATCH=1) and its longest step raised (VICTORY_STEP_MOST_MS)
+- 2026-11-30 The rounds nobody asked for can be switched by VICTORY_AB (VICTORY_HEAP_SYNC_EARLY named there: none in its off phases)
+- 2026-11-30 The waits for the heaps' rounds told apart (VICTORY_SYNC_WAITS=1): counters and a line, nothing else changes
+- 2026-11-30 The sending thread leaves the landed lists' resets to the helper (VICTORY_LAND_ASIDE=1); the split cuts a front of 4 lists or more
+- 2026-11-30 The line sends a submission's translated front ahead while the rest is translated (VICTORY_LANE_SPLIT=1, off by default)
+- 2026-11-30 FidelityFX's jitter phases as a switch (VICTORY_FFX_PHASES, 8 by default as before)
+- 2026-11-30 Notes: a submission sent in parts as its lists finish (what Job::Lists does now, what a change would touch); the processor time by thread
+- 2026-11-30 Notes and a tool: x312's chain (the sending thread works 55 ms and stands 25 ms a frame for lists being translated), the buffers' table, the askings
+- 2026-11-30 Asks no title buffer holds remembered by a thread (VICTORY_FIND_NONE=1), so they skip the buffers' table
+- 2026-11-30 Notes and tools: what would make the city run much better (the owner's second ask), measured in x311
+- 2026-11-30 Tools: an A/B run read phase by phase (abphases.js)
+- 2026-11-30 Notes: the second step of the views switch measured and left unwritten; x311's two live tests read from the log
+- 2026-11-30 Notes: VICTORY_ENTRY_NARROW read for holes before its A/B
+- 2026-11-30 The refresh skip checked without dropping anything (VICTORY_REFRESH_SKIP=check); notes: where a large frame-rate gain could come from
+- 2026-11-30 Placed textures' resources not asked for in minutes are let go (VICTORY_PLACED_FORGET=<minutes>), and filler twins are counted only on request
+- 2026-11-30 Notes: what still grows in our own allocations (a record for every placed texture ever viewed), and the last word of unordered views
+- 2026-11-30 Notes: the skin that goes white and comes back in x310 (copies let go and made again at the limit)
+- 2026-11-30 Notes: x310's first ten minutes with the views fix, the askings that did not get cheaper, the upscaler's jitter reader
+- 2026-11-30 Notes: the title's settings by their own names (people and vehicles are population.pedDensity and vehicleDensity)
+- 2026-11-30 One word of the title's settings block held at a value, live from the distance file: w110=3, fc8=0.5
+- 2026-11-30 Notes: x309 studied (the views table by the minute, the water waits, the submitting thread, the kernel askings, the settings block)
+- 2026-11-30 Views of placed memory without their filler, plain buffer views whole in their records (VICTORY_VIEW_CANON=1): the table that grew to 3.7 GB
+- 2026-11-29 The title's streaming pages and pools at other sizes, and how full the pages are (VICTORY_TITLE_POOLS)
+- 2026-11-29 Notes: the distance kinds on the screen (stills matched by camera angle): no kind thins the trees or takes the near people
+- 2026-11-29 Notes: where the settings block's whole numbers go (four quality levels with their tables), heads.sh
+- 2026-11-29 Correct the numbers given for copies made again: x308's were the sweep's doing
+- 2026-11-29 Notes: uploads are not what limits textures, and copies are made twice (x307, x308); sweeptex.js
+- 2026-11-29 Host copies of textures kept until the fixed limit is nearly full (VICTORY_TEXTURE_KEEP=budget)
+- 2026-11-29 Notes: what else the title sets by console (its 68 checks read), with its own memory pools by console
+- 2026-11-29 Notes: which distance kind touches what (x308's sweep of one kind at a time), and the scripts for it
+- 2026-11-29 The title's settings block listed in the log, and its thirteen detail distances in the distance edits (d0 to d12)
+- 2026-11-29 Notes: what the distance scales are worth in x307 (a tenth of every distance: a third fewer list calls, a quarter more frames), and the scripts that read a run's log by steps
+- 2026-11-29 Textures a draw's material names are served first (VICTORY_TEXTURE_WANTED=1: the characters' draws; =all)
+- 2026-11-29 The main camera's field of view and far clip multiplied (fov*, far* in the distance edits; VICTORY_FOV_SCALE, VICTORY_FAR_SCALE)
+- 2026-11-29 The title's own distance scales held at other values (VICTORY_LOD_SCALE, VICTORY_LOD_SCALES, VICTORY_LOD_FILE)
+- 2026-11-29 Notes: the small tools of 11-29 (settings census and names, the title's call sites, saved draw lists by program name)
+- 2026-11-29 The texture queue by the card's own memory (VICTORY_TEXTURE_DEDICATED_MB); the stand-in in magenta; what the two cache methods are
+- 2026-11-29 Water kept (narrow copy-back wait), textures ahead first, settings census, cost by 22 kinds
+- 2026-11-29 Texture layouts: addresses for the pipe and bank XOR swizzle modes (the ocean's maps copied back)
+- 2026-11-29 Character skinning rate A/B-able alone (VICTORY_PEDS_RATE); world texture levels (VICTORY_TEXTURE_MIN_LOD); why textures miss the size cap
+- 2026-11-29 Helpers' spin A/B-able (VICTORY_AB names VICTORY_WIDE_SPIN); notes x287, x288
+- 2026-11-29 xmem: 2 MiB sections by default (VICTORY_SECTION_MB=2 unless set)
+- 2026-11-29 Waiting pages read and guarded beside; 2 MiB sections for big asks; cost by kind
+- 2026-11-29 xmem: make views of the GPU's page-mapping copies when first touched
+- 2026-11-29 Ally: the GPU's page-mapping views, two thirds never touched (x279); notes x273-x279
+- 2026-11-29 Ally: stalls traced to the title's mapping calls; profiler fixes and memory tools
+- 2026-11-29 Ally: notes x263 (the generation and dirty-texture switches give no gain)
+- 2026-11-29 Ally: notes x262 (hot guard blocks refuted by A/B; the memory savings small)
+- 2026-11-29 Ally: switches for hot guard blocks, idle list trimming and a roomy texture cap; notes x261
+- 2026-11-29 Ally: tiled windows' flush no longer stalls window lookups; review fixes; notes x260 and the helpers' findings
+- 2026-11-29 Ally: notes x259 (twenty minutes, no loss, card at most 8.3 GB); the shared tiles' memory line says what is saved
+- 2026-11-29 Ally: windows over the same title memory share its tiles (VICTORY_SPARSE_SHARE)
+- 2026-11-29 Ally: every slot of a tiled window shows memory (one shared tile of zeros); notes x258
+- 2026-11-29 Ally: a window shaders can write through a view is tiled whole; notes x257
+- 2026-11-29 Ally: windows on tiled memory (VICTORY_SPARSE_WINDOWS=1, off by default)
+- 2026-11-29 Ally: tiles on a heap opened from a section remove the device here (an ignored test); the sparse windows' plan
+- 2026-11-29 Ally: what this card does with tiled memory (an ignored test); notes x255, x256
+- 2026-11-29 Ally: a second list of program names to switch on and off (VICTORY_SKIP_NAMES_AB); notes x254
+- 2026-11-29 Ally: a safety valve near the card's limit (VICTORY_VALVE_MB, off by default); notes x253
+- 2026-11-29 Ally: asks with a length take a root view's whole cell (VICTORY_WINDOW_ROOT_CELLS=1, off by default); notes x250 to x252
+- 2026-11-29 Ally: the frame interpolation made, saved beside the real one it comes before
+- 2026-11-29 Ally: the windows without a length counted by the place that asks for them
+- 2026-11-28 Ally: the idle host lists counted in the memory lines, and how many are kept (VICTORY_LIST_IDLE_MOST); notes x249
+- 2026-11-28 Ally: what this card's driver takes for a small texture and a host list (three ignored tests); notes x248
+- 2026-11-28 Ally: a tail that is there is found under the windows' shared lock (VICTORY_WINDOW_TAILS=1); notes x246, x247
+- 2026-11-28 Ally: one budget for the card's memory (VICTORY_CARD_BUDGET_MB), the lesser of the system's and ours for every rule that asks for room
+- 2026-11-28 Ally: memory brake hard limit (VICTORY_MEMORY_BRAKE_HARD_MB): texture passes held and waits before every submission only above it
+- 2026-11-28 Ally: the memory brake's waits counted apart from the planning of steps on the card, and VICTORY_BRAKE_WAIT_SWEEP=1
+- 2026-11-28 Merge branch 'ally/desc-data'
+- 2026-11-28 Ally: descriptors as data, the design and what stage 1 does (notes/desc-data.md)
+- 2026-11-28 Ally: tables' constant buffers left to the shaders, no fresh table, view or copy for them (VICTORY_DESC_DATA=1, the host's side)
+- 2026-11-28 Ally: shaders find tables' constant buffers by the title's records (VICTORY_DESC_DATA=1, the translation's side)
+- 2026-11-28 Ally: less character work by program name (VICTORY_PEDS=shadows,half|spread, diagnostics)
+- 2026-11-28 Ally: cost by program a second, draws, translation and card time (VICTORY_PASS_COST=1, diagnostics)
+- 2026-11-28 Ally: our threads' priorities by the frame's chain (VICTORY_CHAIN_PRIO=1), bulk pools capped while translators are busy (VICTORY_CHAIN_POOLS=1)
+- 2026-11-28 Ally: the heaps' records made at the lane's priority, 64 a job (VICTORY_HEAP_LEAN=1), and each round counted
+- 2026-11-28 Ally: a frame trace of a few seconds, for the critical path of real frames (VICTORY_TRACE, diagnostics)
+- 2026-11-28 Ally: submitted lists translated first, and by the lane while it would idle (VICTORY_THIN_SUBMITTED_FIRST=1, VICTORY_LANE_HELPS=1)
+- 2026-11-28 Ally: say which memory values the line stands at, and who wrote them (VICTORY_VALUE_WAITS=1, diagnostics)
+- 2026-11-28 Ally: fence waits passed on the card when the signal is already sent (VICTORY_FENCE_GPU=1)
+- 2026-11-28 Merge branch 'ally/bind-fast'
+- 2026-11-28 Ally: narrowed entry readiness (VICTORY_ENTRY_NARROW=1), dynamic slot search by bits (VICTORY_DYNAMIC_BITS=1)
+- 2026-11-28 Ally: sections opened as heaps only for copies worth them (VICTORY_SECTIONS_V2=1)
+- 2026-11-28 Merge branch 'ally/arrange-all'
+- 2026-11-28 Ally: title pages in place by section (VICTORY_ARRANGE_ALL=1)
+- 2026-11-28 Ally: textures known current without asking (VICTORY_TEX_DIRTY=1), early refreshes off the lane (VICTORY_TEX_EARLY=1), lane timers
+- 2026-11-28 Ally: host slots copy texture views made before, and one null view (VICTORY_HEAP_SYNC_CACHE=1)
+- 2026-11-28 Refreshes dropped by generation, before the asking and any lock (VICTORY_REFRESH_GEN=1)
+- 2026-11-28 VICTORY_FREE_FLOOR_MS: least idle time before a host copy is given back
+- 2026-11-28 Merge branch 'ally/dedup'
+- 2026-11-28 interp: VICTORY_INTERP_COMPUTE_HIGH puts the flow passes on a high-priority queue
+- 2026-11-28 Ally: windows of slots and draws take a window there already that holds them (VICTORY_WINDOW_DEDUP=1, off by default)
+- 2026-11-28 Ally: root constant views ask for their 64 KiB (VICTORY_ROOT_CBV_SIZED); the memory brake also goes on above 11.5 GB of the card's memory in use
+- 2026-11-28 Ally: a memory brake (VICTORY_MEMORY_BRAKE=1, off by default)
+- 2026-11-28 Ally: VICTORY_KEEP_UNTIL_ROOM keeps a texture's host copy while the card has no room for the sharper one
+- 2026-11-28 Ally: the buffer pool is capped (VICTORY_BUFFER_POOL_MB, 1536)
+- 2026-11-28 Ally: VICTORY_INTERP paced on the last interval, its copy off the host's submission, occlusion handled, the luma pass 4x cheaper
+- 2026-11-28 Ally: VICTORY_BUFFER_POOL, the host's new buffers placed in blocks made resident once
+- 2026-11-28 Ally: the strict window budget is not left over its cap when no window is left
+- 2026-11-28 Ally: VICTORY_WINDOW_BUDGET_STRICT, a window budget that counts every window
+- 2026-11-28 Ally: VICTORY_DSTORAGE_WORKERS caps DirectStorage's decode workers, below normal priority
+- 2026-11-27 Ally: VICTORY_INTERP, a frame of ours between every two the title presents
+- 2026-11-27 Ally: FSR frame generation paired at the present, analytic version, UI to the swap chain
+- 2026-11-27 Ally: borderless restyle on a thread of its own (x163 hung white: a cross-thread window change waited on the title's window thread)
+- 2026-11-27 Ally: VICTORY_BORDERLESS makes the window the frames go to borderless over the display (the title's own too)
+- 2026-11-27 Refresh skip: same asking as before, dropped where nothing_new looked; A/B-able
+- 2026-11-27 Ally: leave programs out by name (VICTORY_SKIP_NAMES, A/B-able), FSR sharpening (VICTORY_FSR_SHARPNESS)
+- 2026-11-27 Refreshes known unchanged since: dropped on the submitting thread (VICTORY_REFRESH_SKIP=1)
+- 2026-11-27 Ally: in-place cap covers section placements; FSR depth copy transitions the depth plane only
+- 2026-11-27 FidelityFX frame generation: count generated frames per second in the log
+- 2026-11-27 notes: Ally runs x103-x150, 15.7 real fps
+- 2026-11-27 Ally: big title buffers in place where their memory can be opened (VICTORY_INPLACE_BIG=1)
+- 2026-11-27 Ally: borderless window, FSR version choice, frame-ahead and view cache switches (measured: no fps gain), lane core on 3 fast cores
+- 2026-11-27 Ally: gray stand-in for missing textures, FSR depth as R32_FLOAT, FSR input logging, half rate switchable by A/B
+- 2026-11-27 Ally: half-rate programs by hash or name, program names in the log, list views kept per thread, FSR frame generation and swap-chain maker (untested)
+- 2026-11-27 Queue waits and cut lists on again on integrated GPUs: frames drawn in the title's order
+- 2026-11-27 VICTORY_PRESENT_THREAD (opt-in); notes x92
+- 2026-11-27 notes: status report of 2026-11-27
+- 2026-11-27 VICTORY_FFX_SCALE down to 0.33; notes x91 (0.4: +5%, picture rougher)
+- 2026-11-27 Log (and optionally drop) the title's thread affinity; notes x90
+- 2026-11-27 Ally: three swap-chain buffers (VICTORY_SWAP_BUFFERS); base at 11.7-11.9 fps with three compute programs skipped; notes x82-x89
+- 2026-11-27 VICTORY_TITLE_FAST (opt-in); notes x76-x81: the base stands at 10.3-10.8 fps
+- 2026-11-27 notes: x72-x75, the Ally base at 10.3-10.7 fps, 21 min stable; its run script
+- 2026-11-27 Ally: turn off the title watchdog's stall count too; notes x66-x71 (THIN fits: 10.4-10.7 fps)
+- 2026-11-27 Ally memory at the load: prelude pool, no spare list at detach; entry guard opt-in
+- 2026-11-27 VICTORY_SHADOWS A/B-able; notes x55-x58
+- 2026-11-27 notes: x49-x54, send-ahead fits with the low-memory mode: 8.5 fps
+- 2026-11-27 Ally: shadow-pass and write-combine switches, the submission line without waits; notes x42-x48
+- 2026-11-27 notes: x41, send-ahead on the plain path grows card memory
+- 2026-11-27 In-place stage 3 for the page pool (opt-in, VICTORY_INPLACE=3); notes x35-x40
+- 2026-11-27 Ally: turn off the title's hang watchdog; opt-in send-ahead and barrier merging
+- 2026-11-27 notes: x29, the write-tracker guard patch gives no gain
+- 2026-11-27 notes: x27 and x28, the pre-made pipelines and PC FSR 4 at 960x540
+- 2026-11-27 run: VICTORY_FSR_PC=1 serves the Series S profile's FidelityFX with the PC FSR 4.1.2 upscaler
+- 2026-11-27 notes: runs x22 to x26, resolution and the upscalers
+- 2026-11-27 resolution: no division by FidelityFX's jitter phase count when its scale is changed
+- 2026-11-27 queue: no fence or memory-value waits by default on integrated GPUs
+- 2026-11-27 notes: run x17, the wait fix by default and the renderer patches
+- 2026-11-27 queue: do not cut lists at memory-value waits on integrated GPUs
+- 2026-11-27 notes: the cause on the Ally is the queue waits; the intro renders with VICTORY_QUEUE_WAIT=0
+- 2026-11-27 notes: runs x12 and x13 (720p), no TDR and no page fault
+- 2026-11-27 notes: run x11 on the preview AMD driver
+- 2026-11-27 notes: run x10, one pipeline worker
+- 2026-11-27 notes: a report for the fork's author (no game data)
+- 2026-11-27 notes: correct the driver date; options left
+- 2026-11-27 notes: run x9, Safe mode
+- 2026-11-27 notes: Ally runs x1 to x8
+- 2026-11-27 pipeline make: warm-bad.txt may name a shader by hash
